@@ -1,7 +1,7 @@
 ---
 title: "NL2UNIFOL: from natural language sentences to uniform first-order logic formulae"
 collection: "publications"
-category: "manuscripts"
+category: "conferences"
 
 permalink: "/publication/2026-01-01-nl2unifol-from-nl-sentences-to-uniform-fol-formulae/"
 date: 2026-01-01
