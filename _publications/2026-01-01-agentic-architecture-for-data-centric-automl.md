@@ -1,7 +1,7 @@
 ---
 title: "Agentic Architecture for Data-Centric AutoML"
 collection: "publications"
-category: "manuscripts"
+category: "conferences"
 
 permalink: "/publication/2026-01-01-agentic-architecture-for-data-centric-automl/"
 date: 2026-01-01
