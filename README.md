@@ -45,7 +45,7 @@ and scheduled courses appear in their respective archives.
 Edit research descriptions and profile links in `_data/portfolio.yml` and
 website resources in `_students/`. Coordinates for new in-person talk
 locations are maintained in `talk_locations.json` in the CV repository. Until coordinates are available, the talk
-remains visible in the timeline and filters. The map uses Leaflet 1.9.4 and
+remains visible in the timeline and filters. The map uses Leaflet 1.9.4, Leaflet.markercluster 1.5.3 and
 Natural Earth 1:110m land data from World Atlas 2.0.2. Both are served locally.
 
 The site builds on [Academic Pages](https://academicpages.github.io/) and

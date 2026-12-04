@@ -305,6 +305,12 @@
   color: #fff;
   font: 800 .78rem/1 Manrope, sans-serif;
 }
+#talk-map .talk-cluster {
+  border: 2px solid #145a47;
+  box-shadow: 0 0 0 3px #145a4733;
+  background: #e8f4e9;
+  color: #145a47;
+}
 #talk-map .leaflet-popup-content { color: var(--ink); font: 650 .85rem/1.35 Manrope, sans-serif; }
 #talk-map .leaflet-popup-content ul { margin: .4rem 0 0; padding-left: .95rem; }
 #talk-map .leaflet-popup-content li + li { margin-top: .42rem; }

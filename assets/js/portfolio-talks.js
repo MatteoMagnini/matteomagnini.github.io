@@ -50,22 +50,34 @@
     })
     .then(land => {
       mapElement.closest('.talk-map-panel').hidden = false;
-      const world = L.latLngBounds([[-60, -179], [78, 179]]);
+      const world = L.latLngBounds([[-61, -179], [82, 179]]);
       const map = L.map(mapElement, {
+        crs: L.CRS.EPSG4326,
         scrollWheelZoom: false,
-        minZoom: 1,
+        minZoom: 0,
         maxZoom: 9,
         zoomSnap: 0.25,
         maxBounds: [[-85, -225], [85, 225]],
         maxBoundsViscosity: 0.85,
       });
+      map.attributionControl.setPrefix('<a href="https://leafletjs.com/">Leaflet</a>');
       const attribution = '<a href="https://www.naturalearthdata.com/">Natural Earth</a>';
       L.geoJSON(land, {
         interactive: false,
         style: { color: '#b2c8c0', weight: 0.55, fillColor: '#cdded3', fillOpacity: 1 },
         attribution,
       }).addTo(map);
-      const markers = L.layerGroup().addTo(map);
+      const markers = L.markerClusterGroup({
+        showCoverageOnHover: false,
+        maxClusterRadius: 35,
+        iconCreateFunction(cluster) {
+          const label = document.createElement('span');
+          const cities = cluster.getChildCount();
+          label.textContent = cities;
+          label.setAttribute('aria-label', `${cities} cities. Zoom in to see talks.`);
+          return L.divIcon({ className: 'talk-marker talk-cluster', html: label, iconSize: [34, 34] });
+        },
+      }).addTo(map);
       const fitButton = document.getElementById('fit-talks');
       let bounds = L.latLngBounds([]);
 
@@ -91,7 +103,9 @@
           count.textContent = talks.length;
           count.setAttribute('aria-hidden', 'true');
           const icon = L.divIcon({ className: 'talk-marker', html: count, iconSize: [27, 27] });
-          const marker = L.marker(coordinates, { icon, title: `${location} · ${talks.length}` });
+          const titleText = `${location}, ${talks.length} ${talks.length === 1 ? 'talk' : 'talks'}`;
+          const marker = L.marker(coordinates, { icon, title: titleText });
+          marker.on('add', () => marker.getElement()?.setAttribute('aria-label', titleText));
           const caption = document.createElement('div');
           const title = document.createElement('strong');
           title.textContent = location;
@@ -113,7 +127,6 @@
           }
           caption.append(list);
           marker.bindPopup(caption).addTo(markers);
-          marker.getElement().setAttribute('aria-label', `${location}, ${talks.length} ${talks.length === 1 ? 'talk' : 'talks'}`);
           bounds.extend(coordinates);
         }
         fitButton.disabled = !bounds.isValid();
