@@ -5,10 +5,10 @@
   "/publication/2026-01-01-automated-machine-learning-to-enhance-knowledge-retrieval-in-retrieval-augmented-generation-pipelines": [
     "/publication/2025-01-01-automated-machine-learning-to-enhance-knowledge-retrieval-in-retrieval-augmented-generation-pipelines"
   ],
-  "/publication/2027-01-01-agentic-architecture-for-data-centric-automl": [
-    "/publication/2026-01-01-agentic-architecture-for-data-centric-automl"
-  ],
   "/publication/2026-01-01-nl2unifol-from-natural-language-sentences-to-uniform-first-order-logic-formulae": [
     "/publication/2026-01-01-nl2unifol-from-nl-sentences-to-uniform-fol-formulae"
+  ],
+  "/publication/2026-01-01-agentic-architecture-for-data-centric-automl": [
+    "/publication/2027-01-01-agentic-architecture-for-data-centric-automl"
   ]
 }
