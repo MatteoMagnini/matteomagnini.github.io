@@ -1,0 +1,51 @@
+---
+layout: portfolio-page
+title: Matteo Magnini
+description: Postdoctoral researcher in neuro-symbolic AI, agentic systems and explainable AI at the University of Luxembourg.
+permalink: /
+redirect_from:
+  - /about/
+  - /about.html
+---
+{% assign profile = site.data.academic.profile %}
+<section class="portfolio-hero" aria-labelledby="home-title">
+  <div class="portfolio-container hero-grid">
+    <div class="hero-copy">
+      <p class="portfolio-kicker">{{ profile.institution | escape }}</p>
+      <h1 id="home-title">{{ profile.name | escape }}</h1>
+      <p class="hero-role">{{ profile.role | escape }} · <a href="{{ profile.department_url | escape }}">Department of Computer Science</a></p>
+      <p class="hero-intro">I study how logic and machine learning can work together to build AI systems that reason with explicit knowledge and make their behaviour easier to inspect.</p>
+      <div class="hero-actions">
+        <a class="portfolio-button" href="{{ site.data.academic.cv_url }}">Download CV</a>
+        <a class="portfolio-button portfolio-button--quiet" href="mailto:{{ profile.email | escape }}">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-portrait">
+      <img src="{{ '/images/profile.png' | relative_url }}" width="512" height="512" alt="" fetchpriority="high">
+    </div>
+  </div>
+</section>
+{% assign overview = site.data.portfolio.overview %}
+<section class="portfolio-container portfolio-section portfolio-overview" aria-labelledby="overview-title">
+  <h2 id="overview-title">Academic activity</h2>
+  <div class="portfolio-stats">
+    {% for item in overview %}
+      <a href="{{ item.url | relative_url }}">
+        <strong>{{ site.data.academic.counts[item.key] }}</strong>
+        <span>{{ item.label }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+<section class="portfolio-container portfolio-section" aria-labelledby="research-title">
+  {% include portfolio-topics.html %}
+</section>
+<section class="portfolio-container portfolio-section portfolio-profiles" aria-labelledby="profiles-title">
+  <h2 id="profiles-title">Useful links</h2>
+  <ul class="portfolio-links">
+    {% for item in site.data.portfolio.profiles %}
+      {% assign href = profile[item.key] | default: item.url %}
+      <li><a href="{{ href | escape }}">{{ item.label | escape }}</a></li>
+    {% endfor %}
+  </ul>
+</section>

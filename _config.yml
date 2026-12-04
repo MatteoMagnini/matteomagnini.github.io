@@ -184,6 +184,8 @@ exclude:
   - local
   - log
   - node_modules
+  - markdown_generator
+  - scripts
   - package.json*
   - Rakefile
   - README

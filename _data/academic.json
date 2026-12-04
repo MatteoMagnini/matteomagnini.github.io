@@ -1,0 +1,138 @@
+{
+  "profile": {
+    "name": "Matteo Magnini",
+    "email": "matteo.magnini@uni.lu",
+    "institution": "University of Luxembourg",
+    "role": "Postdoctoral Researcher",
+    "department_url": "https://www.uni.lu/fstm-en/research-departments/department-of-computer-science/",
+    "github": "https://github.com/MatteoMagnini",
+    "linkedin": "https://www.linkedin.com/in/matteo-magnini/",
+    "orcid": "https://orcid.org/0000-0001-9990-420X",
+    "googlescholar": "https://scholar.google.com/citations?user=iJDPEaUAAAAJ&hl=en"
+  },
+  "cv_url": "https://github.com/MatteoMagnini/cv/releases/latest/download/cv.pdf",
+  "publications_pdf": "https://github.com/MatteoMagnini/cv/releases/latest/download/publications_list.pdf",
+  "counts": {
+    "publications": 28,
+    "talks": 21,
+    "teaching": 11,
+    "projects": 3,
+    "visits": 3,
+    "theses": 5
+  },
+  "projects": [
+    {
+      "title": "SERAFIN",
+      "period": "Sept., 2026 → Ongoing",
+      "subtitle": "Symbolic and Explainable Regulatory AI for Finance Innovation (SERAFIN)",
+      "links": [
+        {
+          "label": "SERAFIN webpage",
+          "url": "https://icr.uni.lu/luxlogai2025/serafin.html"
+        }
+      ]
+    },
+    {
+      "title": "DJ4ME",
+      "period": "Dec., 2025 → Sept., 2026",
+      "subtitle": "A DJ for Machine Ethics: the Dialogue Jiminy (DJ4ME)",
+      "links": [
+        {
+          "label": "DJ4ME webpage",
+          "url": "https://icr.uni.lu/dj4me/index.html"
+        }
+      ]
+    },
+    {
+      "title": "EXPECTATION",
+      "period": "Apr., 2021 → Mar., 2024",
+      "subtitle": "Personalized Explainable Artificial Intelligence for decentralised agents with heterogeneous knowledge (EXPECTATION)",
+      "links": [
+        {
+          "label": "EXPECTATION webpage",
+          "url": "https://expectation.ehealth.hevs.ch/posts/home/"
+        }
+      ]
+    }
+  ],
+  "visits": [
+    {
+      "title": "Zhejiang University, Hangzhou, China",
+      "period": "(25 days) May., 2026 → Jun., 2026",
+      "subtitle": "Visiting Researcher",
+      "description": "Participation at the Zhejiang University – University of Luxembourg Joint Lab on Advanced Intelligent Systems and REasoning (ZLAIRE) workshop, activities and research.",
+      "links": [
+        {
+          "label": "Zhejiang University – University of Luxembourg Joint Lab on Advanced Intelligent Systems and REasoning (ZLAIRE)",
+          "url": "https://www.zlaire.net/"
+        }
+      ]
+    },
+    {
+      "title": "Department of Informatics, University of Oslo, Norway",
+      "period": "(7 days) Apr., 2025",
+      "subtitle": "Visiting Researcher",
+      "description": "Paper writing and research activities.",
+      "links": []
+    },
+    {
+      "title": "Department of Informatics, University of Oslo, Norway",
+      "period": "(3 Months) Mar., 2024 → Jun., 2024",
+      "subtitle": "Visiting Ph.D.",
+      "description": "Design and development of the exact learner framework by using LLMs as teacher.",
+      "links": []
+    }
+  ],
+  "theses": [
+    {
+      "title": "Leveraging LLMs for Agent-Based Normative Recommender Systems",
+      "period": "2026",
+      "subtitle": "Nabila Waheed · Master's Degree",
+      "description": "Department of Computer Science, Faculty of Science, Technology and Medicine, University of Luxembourg, Luxembourg",
+      "links": []
+    },
+    {
+      "title": "ExactLearner+LLM: a Tool for learning EL Ontologies Using Large Language Models",
+      "period": "2025",
+      "subtitle": "Martin Tunge Sterri · Master's Degree",
+      "description": "Department of Computer Science, Electrical Engineering and Mathematical Sciences, Western Norway University of Applied Sciences, Norway / Department of Informatics, University of Bergen, Norway",
+      "links": []
+    },
+    {
+      "title": "Actively Ontology Learning from Large Language Models",
+      "period": "2024",
+      "subtitle": "Riccardo Squarcialupi · Master's Degree",
+      "description": "Department of Computer Science and Engineering, University of Bologna, Italy",
+      "links": [
+        {
+          "label": "Amslaurea",
+          "url": "https://amslaurea.unibo.it/id/eprint/32247/"
+        }
+      ]
+    },
+    {
+      "title": "Progettazione e sviluppo di un chatbot basato su LLM a supporto del paziente iperteso",
+      "period": "2024",
+      "subtitle": "Michelangelo Ungolo · Bachelor's Degree",
+      "description": "School of Pure and Applied Sciences, University of Urbino, Italy",
+      "links": [
+        {
+          "label": "Apice",
+          "url": "https://apice.unibo.it/xwiki/bin/view/Thesis/ChatbotLLMIpertensioneUngolo2024"
+        }
+      ]
+    },
+    {
+      "title": "Intelligenza artificiale e salute: addestramento di un LLM per il supporto del paziente iperteso",
+      "period": "2024",
+      "subtitle": "Giulia Costa · Bachelor's Degree",
+      "description": "School of Pure and Applied Sciences, University of Urbino, Italy",
+      "links": [
+        {
+          "label": "Apice",
+          "url": "https://apice.unibo.it/xwiki/bin/view/Thesis/AddestramentoLLMPerPazienteIpertesoCosta2024"
+        }
+      ]
+    }
+  ]
+}

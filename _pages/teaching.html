@@ -1,31 +1,24 @@
 ---
-layout: archive
-title: "Teaching"
+layout: portfolio-page
+title: Teaching
+description: Course coordination, lectures and teaching assistantships.
 permalink: /teaching/
-author_profile: true
 ---
-
-{% include base_path %}
-
-{% assign teaching_sorted = site.teaching | sort: "date" | reverse %}
-{% assign current_year = "" %}
-
-{% for post in teaching_sorted %}
-  {% assign year = post.date | date: "%Y" %}
-
-  {% if year != current_year %}
-    {% unless forloop.first %}
-      </div>
-    {% endunless %}
-
-    <h2 class="teaching-year-separator">{{ year }}</h2>
-    <div class="teaching-year-grid">
-    {% assign current_year = year %}
-  {% endif %}
-
-  {% include teaching-card.html post=post %}
-
-  {% if forloop.last %}
+{% assign courses = site.teaching | sort: 'date' | reverse %}
+{% assign years = courses | group_by_exp: 'item', "item.date | date: '%Y'" %}
+{% for year in years %}
+  <section class="portfolio-timeline" aria-labelledby="teaching-{{ year.name }}">
+    <h2 id="teaching-{{ year.name }}">{{ year.name }}</h2>
+    <div class="timeline-entries">
+      {% for post in year.items %}
+        <article class="timeline-entry">
+          <p class="entry-meta">{{ post.period | escape }} · {{ post.role | escape }}</p>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          <p class="entry-muted">{{ post.context | escape }}</p>
+          {{ post.content }}
+          {% include portfolio-entry-links.html entry=post %}
+        </article>
+      {% endfor %}
     </div>
-  {% endif %}
+  </section>
 {% endfor %}

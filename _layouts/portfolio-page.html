@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<main id="main-content" class="portfolio{% if page.url == '/' %} portfolio-home{% endif %}">
+  {% if page.url == '/' %}
+    {{ content }}
+  {% else %}
+    <div class="portfolio-container portfolio-interior">
+      <header class="portfolio-heading">
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+      </header>
+      {{ content }}
+    </div>
+  {% endif %}
+</main>
