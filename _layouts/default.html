@@ -13,12 +13,14 @@ layout: compress
 <html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
   <head>
     {% if use_portfolio %}
+      <meta charset="utf-8">
       {% include seo.html %}
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
       <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
       {% if page.url == '/talks/' %}
         <link rel="stylesheet" href="{{ '/assets/map/leaflet.css' | relative_url }}">
+        <link rel="stylesheet" href="{{ '/assets/map/MarkerCluster.css' | relative_url }}">
       {% endif %}
     {% else %}
       {% include head.html %}
