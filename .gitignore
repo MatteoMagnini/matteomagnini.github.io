@@ -20,3 +20,6 @@ package-lock.json
 
 # Ignore folders related to IDEs
 .vscode/
+
+# Python bytecode
+__pycache__/

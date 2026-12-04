@@ -1,0 +1,12 @@
+<h2 id="research-title">Research directions</h2>
+<div class="research-grid">
+  {% for topic in site.data.portfolio.topics %}
+    <article class="research-card">
+      <h3>{{ topic.title | escape }}</h3>
+      <p>{{ topic.description | escape }}</p>
+      <ul class="research-keywords" aria-label="Topics">
+        {% for keyword in topic.keywords %}<li>{{ keyword | escape }}</li>{% endfor %}
+      </ul>
+    </article>
+  {% endfor %}
+</div>

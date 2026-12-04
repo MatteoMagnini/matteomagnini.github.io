@@ -1,0 +1,27 @@
+overview:
+  - {key: publications, label: Publications, url: /publications/}
+  - {key: talks, label: Talks, url: /talks/}
+  - {key: teaching, label: Teaching appointments, url: /teaching/}
+  - {key: projects, label: Research projects, url: /research/#projects}
+  - {key: visits, label: Research visits, url: /research/#visits}
+  - {key: theses, label: Theses supervised, url: /students/#supervision}
+
+topics:
+  - title: Neuro-symbolic learning
+    description: How can models acquire and use explicit knowledge? I work on symbolic knowledge extraction and injection, and on learning ontologies with language models.
+    keywords: [Knowledge extraction, Knowledge injection, Ontology learning]
+  - title: Language models and agents
+    description: I study how language models retrieve evidence, reason over it and coordinate with tools and other agents. Applications include regulatory question answering and automated machine learning.
+    keywords: [Retrieval-augmented generation, Multi-agent systems, Normative AI]
+  - title: Explainability and evaluation
+    description: I investigate how to make AI behaviour easier to inspect, test and reproduce. My work includes fairness constraints and applications in healthcare.
+    keywords: [Explainability, Fairness, Reproducibility]
+
+profiles:
+  - {label: University of Luxembourg, url: 'https://www.uni.lu/fstm-en/people/matteo-magnini/'}
+  - {label: APICe · University of Bologna, url: 'https://apice.unibo.it/bin/view/XWiki/MatteoMagnini'}
+  - {label: Google Scholar, key: googlescholar}
+  - {label: ORCID, key: orcid}
+  - {label: DBLP, url: 'https://dblp.org/pid/329/5724.html'}
+  - {label: GitHub, key: github}
+  - {label: LinkedIn, key: linkedin}

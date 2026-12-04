@@ -1,110 +1,73 @@
 ---
-layout: archive
-title: "List of talks"
+layout: portfolio-page
+title: Talks
+description: Conference presentations, seminars, tutorials and outreach, with slides and posters where available.
 permalink: /talks/
-author_profile: true
 ---
-
-{% if site.talkmap_link == true %}
-<p style="text-decoration:underline;">
-  <a href="/talkmap.html">🌍 See where the talks were given!</a>
-</p>
-{% endif %}
-
-<style>
-  .talk-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.1rem;
-    margin-bottom: 0.2rem;
-    align-items: flex-end;
-  }
-
-  .talk-filters label {
-    font-weight: 600;
-  }
-
-  .talk-filters select.mm-select {
-    min-width: 160px;
-    padding: 4px 6px;
-  }
-</style>
-
-<div class="talk-filters">
-
-  <div class="form-group">
-    <label for="filter-year">Year</label>
-    <select id="filter-year" class="mm-select">
-      <option value="">All</option>
-      {% assign years = site.talks | map: "year" | uniq | sort | reverse %}
-      {% for y in years %}
-        <option value="{{ y }}">{{ y }}</option>
-      {% endfor %}
+{% assign talks = site.talks | sort: 'date' | reverse %}
+{% assign years = talks | group_by_exp: 'item', "item.date | date: '%Y'" %}
+<div class="talk-controls" hidden>
+  <div>
+    <label for="talk-year">Year</label>
+    <select id="talk-year">
+      <option value="">All years</option>
+      {% for year in years %}<option>{{ year.name }}</option>{% endfor %}
     </select>
   </div>
-
-  <div class="form-group">
-    <label for="filter-type">Type</label>
-    <select id="filter-type" class="mm-select">
-      <option value="">All</option>
-      {% assign types = site.talks | map: "type" | uniq | sort %}
-      {% for t in types %}
-        <option value="{{ t }}">{{ t }}</option>
-      {% endfor %}
+  <div>
+    <label for="talk-type">Type</label>
+    <select id="talk-type">
+      <option value="">All types</option>
+      {% assign types = talks | map: 'type' | uniq | sort %}
+      {% for type in types %}<option>{{ type | escape }}</option>{% endfor %}
+      <option>Materials only</option>
     </select>
   </div>
-
-  <div class="form-group">
-    <label for="filter-country">Country</label>
-    <select id="filter-country" class="mm-select">
-      <option value="">All</option>
-      {% assign countries = site.talks | map: "country" | uniq | sort %}
-      {% for c in countries %}
-        {% if c != "" %}
-          <option value="{{ c }}">{{ c }}</option>
-        {% endif %}
-      {% endfor %}
+  <div>
+    <label for="talk-country">Country</label>
+    <select id="talk-country">
+      <option value="">All countries</option>
+      {% assign countries = talks | map: 'country' | compact | uniq | sort %}
+      {% for country in countries %}<option>{{ country | escape }}</option>{% endfor %}
     </select>
   </div>
-
+  <button type="button" class="portfolio-text-button" id="talk-reset">Clear filters</button>
 </div>
 
+<section class="talk-map-panel" aria-labelledby="map-title" hidden>
+  <div class="map-header">
+    <div>
+      <h2 id="map-title">Talk locations</h2>
+      <p>Map markers show talks delivered in person.</p>
+    </div>
+    <button type="button" id="fit-talks" class="portfolio-text-button">Fit locations</button>
+  </div>
+  <div id="talk-map" data-land="{{ '/assets/map/land.geojson' | relative_url }}" aria-label="Interactive map of in-person talk locations"></div>
+</section>
+<p id="talk-results" class="talk-results" aria-live="polite" hidden></p>
 
 <div id="talk-list">
-  {% for post in site.talks reversed %}
-  <div class="talk-item"
-       data-year="{{ post.year }}"
-       data-type="{{ post.type }}"
-       data-country="{{ post.country }}">
-    {% include archive-single-talk.html %}
-  </div>
+  {% for year in years %}
+    <section class="portfolio-timeline" data-talk-year aria-labelledby="talk-year-{{ year.name }}">
+      <h2 id="talk-year-{{ year.name }}">{{ year.name }}</h2>
+      <div class="timeline-entries">
+        {% for post in year.items %}
+          {% assign coordinates = site.data.talk_locations[post.location] %}
+          <article id="{{ post.slug | escape }}" class="timeline-entry" data-talk
+            data-year="{{ year.name }}" data-type="{% if post.format == 'Materials only' %}Materials only{% else %}{{ post.type | escape }}{% endif %}"
+            data-format="{{ post.format | escape }}" data-country="{{ post.country | escape }}"
+            {% if post.format == 'In person' and coordinates %}data-coordinates="{{ coordinates | join: ',' }}" data-location="{{ post.location | escape }}"{% endif %}>
+            <p class="entry-meta">
+              <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b' }}</time> · {{ post.type | escape }}{% unless post.format == 'In person' %} · {{ post.format | escape }}{% endunless %}
+            </p>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+            <p class="entry-muted">{{ post.venue | escape }}{% if post.location %} · {{ post.location | escape }}{% endif %}</p>
+            {% include portfolio-entry-links.html entry=post %}
+          </article>
+        {% endfor %}
+      </div>
+    </section>
   {% endfor %}
 </div>
-
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const yearSelect = document.getElementById("filter-year");
-    const typeSelect = document.getElementById("filter-type");
-    const countrySelect = document.getElementById("filter-country");
-    const items = document.querySelectorAll(".talk-item");
-
-    function applyFilters() {
-        const year = yearSelect.value;
-        const type = typeSelect.value;
-        const country = countrySelect.value;
-
-        items.forEach(item => {
-            const matchYear = !year || item.dataset.year === year;
-            const matchType = !type || item.dataset.type === type;
-            const matchCountry = !country || item.dataset.country === country;
-
-            item.style.display = (matchYear && matchType && matchCountry) ? "" : "none";
-        });
-    }
-
-    yearSelect.addEventListener("change", applyFilters);
-    typeSelect.addEventListener("change", applyFilters);
-    countrySelect.addEventListener("change", applyFilters);
-});
-</script>
+<script src="{{ '/assets/map/leaflet.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/portfolio-talks.js' | relative_url }}" defer></script>

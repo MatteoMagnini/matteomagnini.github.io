@@ -1,0 +1,11 @@
+<a class="portfolio-skip" href="#main-content">Skip to content</a>
+<header class="portfolio-nav">
+  <div class="portfolio-container">
+    <a class="portfolio-wordmark" href="{{ '/' | relative_url }}">{{ site.data.academic.profile.name | default: site.name | escape }}</a>
+    <nav aria-label="Main navigation">
+      {% for link in site.data.navigation.main %}
+        <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
