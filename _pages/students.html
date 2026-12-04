@@ -1,34 +1,21 @@
 ---
-layout: archive
+layout: portfolio-page
 title: "Students"
 permalink: /students/
-author_profile: true
+description: Thesis supervision, bachelor semester projects and practical resources.
 ---
 
-{% include base_path %}
-
-<div class="students-intro">
-  <h2>Projects and Theses</h2>
-
-  <p>
-    Students interested in doing a Bachelor Semester Project (BSP),
-    or a Master's thesis under my supervision
-    are required to read the relevant documents on this page.
-  </p>
-
-  <p>
-    <strong>
-      Please read these documents before contacting me, or immediately
-      after contacting me if you have already done so.
-    </strong>
-    They describe the expectations, requirements, and guidelines
-    for projects and theses.
-  </p>
-</div>
-
+<section class="portfolio-section" id="supervision" aria-labelledby="theses-title">
+  <h2 id="theses-title">Thesis supervision</h2>
+  <div class="academic-records">
+    {% for thesis in site.data.academic.theses %}
+      {% include portfolio-record.html record=thesis %}
+    {% endfor %}
+  </div>
+</section>
 
 <div class="students-rules">
-  <h2>Before contacting me</h2>
+  <h2>Before contacting me about a project or thesis</h2>
 
   <p>
     When contacting me about a BSP or thesis, please make sure that
@@ -87,14 +74,17 @@ author_profile: true
 
   <h2>Documents</h2>
 
-  <p>Read these documents as soon as you can. I expect you to be familiar with them.</p>
+  <p>Please read the relevant guides before getting in touch.</p>
 
   <div class="students-document-grid">
 
     {% assign students_sorted = site.students | sort: "order" %}
 
     {% for post in students_sorted %}
-      {% include resource-card.html post=post %}
+      <article class="research-card">
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        {% if post.excerpt %}<p>{{ post.excerpt | strip_html | escape }}</p>{% endif %}
+      </article>
     {% endfor %}
 
   </div>

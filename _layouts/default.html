@@ -3,16 +3,38 @@ layout: compress
 ---
 
 {% include base_path %}
+{% assign portfolio_layouts = 'portfolio-page,portfolio-detail' | split: ',' %}
+{% assign use_portfolio = false %}
+{% if portfolio_layouts contains page.layout %}
+  {% assign use_portfolio = true %}
+{% endif %}
 
 <!doctype html>
 <html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
   <head>
-    {% include head.html %}
-    {% include head/custom.html %}
+    {% if use_portfolio %}
+      <meta charset="utf-8">
+      {% include seo.html %}
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+      <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+      {% if page.url == '/talks/' %}
+        <link rel="stylesheet" href="{{ '/assets/map/leaflet.css' | relative_url }}">
+        <link rel="stylesheet" href="{{ '/assets/map/MarkerCluster.css' | relative_url }}">
+      {% endif %}
+    {% else %}
+      {% include head.html %}
+    {% endif %}
+    {% unless use_portfolio %}{% include head/custom.html %}{% endunless %}
   </head>
 
-  <body>
+  <body{% if use_portfolio %} class="portfolio-body"{% endif %}>
 
+    {% if use_portfolio %}
+      {% include portfolio-header.html %}
+      {{ content }}
+      {% include portfolio-footer.html %}
+    {% else %}
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
@@ -26,6 +48,7 @@ layout: compress
     </div>
 
     {% include scripts.html %}
+    {% endif %}
 
   </body>
 </html>

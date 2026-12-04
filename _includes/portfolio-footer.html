@@ -1,0 +1,8 @@
+<footer class="portfolio-footer">
+  <div class="portfolio-container">
+    <span>© {{ site.time | date: '%Y' }} {{ site.data.academic.profile.name | default: site.name | escape }}</span>
+    <a href="{{ site.data.academic.profile.email | default: site.author.email | prepend: 'mailto:' | escape }}">Email</a>
+    <a href="{{ site.data.academic.profile.github | escape }}">GitHub</a>
+    <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a>
+  </div>
+</footer>

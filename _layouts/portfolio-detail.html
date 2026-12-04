@@ -1,0 +1,21 @@
+---
+layout: portfolio-page
+---
+<div class="portfolio-detail">
+  {% case page.collection %}
+    {% when 'talks' %}
+      <p class="entry-meta">{{ page.date | date: '%-d %B %Y' }} · {{ page.type | escape }} · {{ page.format | escape }}</p>
+      <p>{{ page.venue | escape }}{% if page.location %} · {{ page.location | escape }}{% endif %}</p>
+    {% when 'teaching' %}
+      <p class="entry-meta">{{ page.period | escape }} · {{ page.role | escape }}</p>
+      <p>{{ page.context | escape }}</p>
+    {% when 'publications' %}
+      <p class="entry-meta">{{ page.date | date: '%Y' }} · {{ page.kind | escape }}</p>
+      <p>{{ page.authors | escape }}</p>
+      {% if page.venue %}<p><em>{{ page.venue | escape }}</em></p>{% endif %}
+  {% endcase %}
+  {{ content }}
+  {% include portfolio-entry-links.html entry=page %}
+  {% assign archive = page.collection | prepend: '/' | append: '/' %}
+  <p class="detail-back"><a href="{{ archive | relative_url }}">All {{ page.collection }}</a></p>
+</div>

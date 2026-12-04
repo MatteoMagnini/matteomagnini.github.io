@@ -1,0 +1,14 @@
+{% assign record = include.record %}
+<article class="academic-record">
+  <div class="entry-meta">{{ record.period | escape }}</div>
+  <div>
+    <h3>{{ record.title | escape }}</h3>
+    {% if record.subtitle %}<p>{{ record.subtitle | escape }}</p>{% endif %}
+    {% if record.description %}<p class="entry-muted">{{ record.description | escape }}</p>{% endif %}
+    {% if record.links.size > 0 %}
+      <ul class="portfolio-links">
+        {% for link in record.links %}<li><a href="{{ link.url | escape }}">{{ link.label | escape }}</a></li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</article>

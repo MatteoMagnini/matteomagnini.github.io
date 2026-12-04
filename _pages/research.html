@@ -1,0 +1,25 @@
+---
+layout: portfolio-page
+title: Research
+description: Research directions, funded projects and visiting appointments.
+permalink: /research/
+---
+<section class="portfolio-section" aria-labelledby="research-title">
+  {% include portfolio-topics.html %}
+</section>
+<section class="portfolio-section" id="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title">Research projects</h2>
+  <div class="academic-records">
+    {% for project in site.data.academic.projects %}
+      {% include portfolio-record.html record=project %}
+    {% endfor %}
+  </div>
+</section>
+<section class="portfolio-section" id="visits" aria-labelledby="visits-title">
+  <h2 id="visits-title">Research visits</h2>
+  <div class="academic-records">
+    {% for visit in site.data.academic.visits %}
+      {% include portfolio-record.html record=visit %}
+    {% endfor %}
+  </div>
+</section>

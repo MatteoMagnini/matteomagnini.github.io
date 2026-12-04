@@ -1,0 +1,7 @@
+{% if include.entry.links.size > 0 %}
+  <ul class="portfolio-links entry-links">
+    {% for resource in include.entry.links %}
+      <li><a href="{{ resource.url | escape }}">{{ resource.label | escape }}</a></li>
+    {% endfor %}
+  </ul>
+{% endif %}
