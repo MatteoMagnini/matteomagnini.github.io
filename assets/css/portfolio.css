@@ -349,3 +349,128 @@
   .talk-controls > div { flex: 1 1 8rem; }
   .portfolio-footer span { width: 100%; }
 }
+
+.site-map {
+  --connector: #8da49a;
+  margin-top: 2rem;
+}
+
+.site-map ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.site-map a {
+  display: block;
+  padding: .65rem .85rem;
+  font-weight: 750;
+}
+
+.site-map .site-map-home,
+.site-map .site-map-section {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--white);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.site-map .site-map-home {
+  width: fit-content;
+  margin: 0 auto 1.65rem;
+  padding-inline: 1.5rem;
+  border-color: var(--dark);
+  background: var(--dark);
+  color: var(--mint);
+}
+
+.site-map-home::after,
+.site-map-branch::before,
+.site-map-branch::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.site-map-home::after {
+  top: 100%;
+  left: 50%;
+  height: calc(1.65rem + 1px);
+  border-inline-start: 1px solid var(--connector);
+}
+
+.site-map .site-map-branches {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: .9rem;
+}
+
+.site-map-branch {
+  position: relative;
+  padding-top: 1.4rem;
+}
+
+.site-map-branch::before {
+  top: 0;
+  inset-inline: -.45rem;
+  border-top: 1px solid var(--connector);
+}
+
+.site-map-branch:first-child::before { inset-inline-start: 50%; }
+.site-map-branch:last-child::before { inset-inline-end: 50%; }
+
+.site-map-branch::after {
+  top: 0;
+  left: 50%;
+  height: 1.4rem;
+  border-inline-start: 1px solid var(--connector);
+}
+
+.site-map .site-map-sections {
+  margin: .55rem 0 0 .85rem;
+  border-inline-start: 1px solid var(--line);
+}
+
+.site-map-sections a {
+  padding: .3rem .6rem;
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+}
+
+.site-map .site-map-home:hover,
+.site-map .site-map-section:hover {
+  text-decoration: underline;
+}
+
+.site-map-xml { margin-top: 2rem; }
+
+@media (max-width: 53rem) {
+  .site-map .site-map-home { margin: 0; }
+  .site-map-home::after { display: none; }
+
+  .site-map .site-map-branches {
+    grid-auto-flow: row;
+    row-gap: .75rem;
+    margin-inline-start: 1.15rem;
+    padding: .9rem 0 0 1.15rem;
+    border-inline-start: 1px solid var(--connector);
+  }
+
+  .site-map-branch { padding-top: 0; }
+  .site-map-branch::before { display: none; }
+
+  .site-map-branch::after {
+    top: 1.45rem;
+    left: -1.15rem;
+    width: 1.15rem;
+    height: auto;
+    border-inline-start: 0;
+    border-top: 1px solid var(--connector);
+  }
+
+  .site-map .site-map-section { text-align: start; }
+}

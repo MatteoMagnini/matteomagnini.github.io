@@ -1,0 +1,28 @@
+---
+layout: portfolio-page
+title: Sitemap
+permalink: /sitemap/
+---
+
+<nav class="site-map" aria-label="Site structure">
+  <ul class="site-map-tree" role="list">
+    <li>
+      <a class="site-map-home" href="{{ '/' | relative_url }}">Home</a>
+      <ul class="site-map-branches" role="list">
+        {% for link in site.data.navigation.main %}
+          <li class="site-map-branch">
+            <a class="site-map-section" href="{{ link.url | relative_url }}">{{ link.title | escape }}</a>
+            {% if link.sections %}
+              <ul class="site-map-sections" role="list">
+                {% for section in link.sections %}
+                  <li><a href="{{ link.url | append: '#' | append: section.id | relative_url }}">{{ section.title | escape }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </li>
+  </ul>
+</nav>
+<p class="site-map-xml"><a href="{{ '/sitemap.xml' | relative_url }}">XML sitemap</a></p>

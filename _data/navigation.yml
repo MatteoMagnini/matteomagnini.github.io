@@ -1,11 +1,26 @@
 main:
   - title: Research
     url: /research/
+    sections:
+      - id: projects
+        title: Research projects
+      - id: visits
+        title: Research visits
   - title: Publications
     url: /publications/
   - title: Talks
     url: /talks/
+    sections:
+      - id: talk-map
+        title: Talk locations
+      - id: talk-list
+        title: Talk timeline
   - title: Teaching
     url: /teaching/
   - title: Students
     url: /students/
+    sections:
+      - id: supervision
+        title: Thesis supervision
+      - id: resources
+        title: Student resources
