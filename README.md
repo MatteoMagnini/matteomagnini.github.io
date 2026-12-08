@@ -18,11 +18,11 @@ to refresh the academic records.
 
 Maintain publications, talks, teaching, projects, visits and supervision in
 [the CV repository](https://github.com/MatteoMagnini/cv). GitHub Actions checks
-for changes daily at 05:23 UTC and can also be run manually with **Sync CV and
-check website**. Each run uses one CV checkout, generates the same bibliography
+for changes daily at 05:23 UTC and on pushes to `master`. You can also run **Sync CV and
+check website** manually. Each sync uses one CV checkout, generates the same bibliography
 as the CV and validates the site with Jekyll before pushing any changes.
-The workflow reuses `DEPLOYMENT_TOKEN` if configured. Otherwise, it requests a
-Pages build after the push using the repository token. GitHub can pause
+The workflow uses the built-in repository token to push changed records and
+request a Pages build. GitHub can pause
 scheduled workflows after 60 days of inactivity in a public repository.
 
 To refresh locally with a checkout of the CV:
