@@ -1,92 +1,93 @@
 ---
 layout: portfolio-page
-title: "Students"
+title: Students
 permalink: /students/
-description: Thesis supervision, bachelor semester projects and practical resources.
+description: Bachelor semester projects, thesis supervision and publications with students.
 ---
+<div class="students-views" id="supervision">
+  <nav class="students-nav" id="guidelines" aria-label="Students">
+    <a href="#guidelines">Guidelines &amp; resources</a>
+    <a href="#supervision">Past theses</a>
+  </nav>
 
-<section class="portfolio-section" id="supervision" aria-labelledby="theses-title">
-  <h2 id="theses-title">Thesis supervision</h2>
-  <div class="academic-records">
-    {% for thesis in site.data.academic.theses %}
-      {% include portfolio-record.html record=thesis %}
-    {% endfor %}
-  </div>
-</section>
-
-<div class="students-rules">
-  <h2>Before contacting me about a project or thesis</h2>
-
-  <p>
-    When contacting me about a BSP or thesis, please make sure that
-    you can provide the following information and that you are aware
-    of the following requirements:
-  </p>
-
-  <ul>
-    <li>
-      <strong>Have an idea in mind.</strong>
-      When contacting me for a BSP or thesis, you should already have
-      a concrete idea of what you would like to work on. If you do not
-      have a specific project idea yet, you should at least have a clear
-      understanding of the research areas or topics you are interested in.
-    </li>
-
-    <li>
-      <strong>State your academic progress.</strong>
-      Please include your current average grade and specify which
-      semester you are currently in.
-    </li>
-
-    <li>
-      <strong>For theses:</strong>
-      please also indicate how many exams you still have to complete.
-    </li>
-
-    <li>
-      <strong>Keep track of administrative deadlines.</strong>
-      You are responsible for being aware of and respecting all relevant
-      university deadlines and administrative requirements.
-      I cannot keep track of these deadlines on your behalf.
-    </li>
-
-    <li>
-      <strong>Appointments.</strong>
-      If you cannot attend a scheduled meeting for any reason, please
-      notify me as soon as possible, preferably at least one day in advance.
-    </li>
-
-    <li>
-      <strong>No remote supervision.</strong>
-      I do not supervise BSPs or theses remotely. Supervision requires
-      students to be able to meet in person.
-    </li>
-
-    <li>
-      <strong>Use of AI.</strong>
-      I cannot prevent you to use GenAI tools, so at least use them properly and add an AI disclosure.
-      I strongly suggest the reading "Thinking--Fast, Slow, and Artificial" before any use of LLMs.
-    </li>
-  </ul>
-</div>
-
-<div class="students-documents" id="resources">
-
-  <h2>Documents</h2>
-
-  <p>Please read the relevant guides before getting in touch.</p>
-
-  <div class="students-document-grid">
-
-    {% assign students_sorted = site.students | sort: "order" %}
-
-    {% for post in students_sorted %}
-      <article class="research-card">
-        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-        {% if post.excerpt %}<p>{{ post.excerpt | strip_html | escape }}</p>{% endif %}
-      </article>
-    {% endfor %}
-
+  <div class="students-guidance">
+    <section class="portfolio-section" aria-labelledby="guidance-title">
+      <h2 id="guidance-title">Before contacting me</h2>
+      <div class="guidance-grid">
+        <div>
+          <h3>What to include in your email</h3>
+          <ul>
+            <li>Describe your idea for a bachelor semester project (BSP) or thesis. If you are still exploring, tell me which research topics interest you.</li>
+            <li>Include your current semester and average grade.</li>
+            <li>For a thesis, also tell me how many exams you have left.</li>
+          </ul>
+          <a href="mailto:{{ site.data.academic.profile.email | escape }}">{{ site.data.academic.profile.email | escape }}</a>
+        </div>
+        <div>
+          <h3>How supervision works</h3>
+          <ul>
+            <li>We meet in person. If you need to cancel, let me know as soon as possible, ideally a day in advance.</li>
+            <li>You are responsible for university deadlines and administrative requirements.</li>
+            {% assign reading = site.students | where: 'slug', 'cognitive-surrender' | first %}
+            <li>Use generative AI responsibly and disclose how you used it. Before using an LLM, I recommend reading <a href="{{ reading.resource_url | escape }}">{{ reading.title | escape }}</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="portfolio-section" id="resources" aria-labelledby="resources-title">
+      <h2 id="resources-title">Project ideas and resources</h2>
+      <p>Please read the relevant guides before getting in touch.</p>
+      <div class="students-document-grid">
+        {% assign students_sorted = site.students | sort: 'order' %}
+        {% for resource in students_sorted %}
+          <article class="research-card">
+            <h3><a href="{{ resource.resource_url | escape }}">{{ resource.title | escape }}</a></h3>
+            <p>{{ resource.description | escape }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
   </div>
 
+  <section class="portfolio-section thesis-history" aria-labelledby="theses-title">
+    <h2 id="theses-title">Supervised theses</h2>
+    {% assign years = site.data.academic.theses | group_by: 'period' %}
+    {% for year in years %}
+      <div class="portfolio-timeline">
+        <h3>{{ year.name }}</h3>
+        <div class="timeline-entries">
+          {% for thesis in year.items %}
+            <article class="timeline-entry">
+              <p class="entry-meta">{{ thesis.degree | escape }}</p>
+              <h4>{{ thesis.student | escape }}</h4>
+              <p>{{ thesis.title | escape }}</p>
+              <p class="entry-muted">{{ thesis.description | escape }}</p>
+              {% assign related = site.data.showcase.theses[thesis.student] %}
+              {% if related.pdf or thesis.links.size > 0 %}
+                <ul class="portfolio-links entry-links">
+                  {% if related.pdf %}<li><a href="{{ related.pdf | escape }}">Thesis PDF</a></li>{% endif %}
+                  {% for link in thesis.links %}
+                    <li><a href="{{ link.url | escape }}">Thesis record · {{ link.label | replace: 'Amslaurea', 'AMS Laurea' | replace: 'Apice', 'APICe' | escape }}</a></li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              {% if related.papers %}
+                <h5>Co-authored publications</h5>
+                <ul class="thesis-papers">
+                  {% for key in related.papers %}
+                    {% assign paper = site.publications | where: 'bibtex_id', key | first %}
+                    {% assign source = paper.links | where: 'label', 'Publication' | first %}
+                    <li>
+                      <a href="{{ source.url | default: paper.url | escape }}">{{ paper.title | escape }}</a>
+                      <span class="entry-muted">{{ paper.venue | escape }} · {{ paper.date | date: '%Y' }}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </section>
 </div>

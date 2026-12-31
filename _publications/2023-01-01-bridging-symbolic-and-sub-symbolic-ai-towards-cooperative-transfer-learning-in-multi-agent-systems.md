@@ -12,6 +12,7 @@ links:
   url: https://dblp.org/rec/conf/aiia/MagniniCO22
 - label: BibTeX
   url: https://github.com/MatteoMagnini/cv/blob/master/bibtex/2022_aixia_bridging.bib
+bibtex_id: 2022_aixia_bridging
 redirect_from:
 - /publication/2022-01-01-bridging-symbolic-and-sub-symbolic-ai-towards-cooperative-transfer-learning-in-multi-agent-systems
 ---

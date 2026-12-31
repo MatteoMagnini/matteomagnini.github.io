@@ -12,6 +12,7 @@ links:
   url: https://dblp.org/rec/conf/skilled-llms/MagniniLP26
 - label: BibTeX
   url: https://github.com/MatteoMagnini/cv/blob/master/bibtex/2026_skilledllms_nl2unifol.bib
+bibtex_id: 2026_skilledllms_nl2unifol
 redirect_from:
 - /publication/2026-01-01-nl2unifol-from-nl-sentences-to-uniform-fol-formulae
 ---

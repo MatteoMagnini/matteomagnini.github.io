@@ -12,6 +12,7 @@ links:
   url: https://doi.org/10.1007/978-3-032-39820-8_7
 - label: BibTeX
   url: https://github.com/MatteoMagnini/cv/blob/master/bibtex/2026_adbis_agentic_automl.bib
+bibtex_id: 2026_adbis_agentic_automl
 redirect_from:
 - /publication/2027-01-01-agentic-architecture-for-data-centric-automl
 ---

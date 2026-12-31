@@ -143,7 +143,7 @@
 }
 
 .portfolio-section { margin-block: clamp(2.8rem, 6vw, 5rem); }
-.portfolio-section h2, .map-header h2, .students-rules h2, .students-documents h2 {
+.portfolio-section h2, .map-header h2 {
   margin: 0 0 1.25rem;
   font: 550 clamp(1.8rem, 4vw, 2.8rem)/1.1 var(--serif);
   letter-spacing: -.035em;
@@ -178,7 +178,7 @@
   border-radius: .4rem;
   background: var(--white);
 }
-.research-card h3, .academic-record h3, .timeline-entry h3 {
+.research-card h3, .academic-record h3, .timeline-entry h3, .timeline-entry h4, .guidance-grid h3 {
   margin: 0;
   font: 575 clamp(1.3rem, 2.7vw, 1.65rem)/1.2 var(--serif);
 }
@@ -210,9 +210,78 @@
 .portfolio-heading p { max-width: 44rem; margin: .9rem 0 0; color: var(--muted); font-size: 1.15rem; }
 .portfolio-interior { min-height: 65vh; padding-bottom: 4rem; }
 .portfolio-interior .portfolio-section:last-child { margin-bottom: 0; }
-.archive-intro { margin-block: 1.35rem 2.2rem; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.section-heading h2 { margin: 0; }
+.section-heading a { font-size: .95rem; font-weight: 750; }
+.paper-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.3rem, 3.6vw, 3.2rem);
+  padding: clamp(1.4rem, 3vw, 2.5rem);
+  border-radius: .5rem;
+  background: var(--dark);
+  color: var(--white);
+}
+.paper-feature, .software-feature { display: flex; flex-direction: column; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 58.01rem) {
+    .paper-feature { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  }
+}
+.paper-venue {
+  margin: 0;
+  color: var(--mint);
+  font-size: .82rem;
+  font-weight: 750;
+}
+.paper-feature h3 {
+  margin: 1rem 0 .6rem;
+  font: 520 clamp(1.55rem, 2.55vw, 2.05rem)/1.15 var(--serif);
+  letter-spacing: -.035em;
+}
+.paper-feature .paper-title {
+  color: inherit;
+  font-size: .98rem;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.45;
+}
+.paper-title:hover { text-decoration: underline; }
+.paper-summary { margin: .85rem 0 1.5rem; color: #d3e2d9; font-size: .95rem; }
+.paper-feature .entry-links {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #45665d;
+}
+.paper-feature .entry-links a { color: var(--mint); }
+.paper-feature a:focus-visible { outline-color: var(--mint); }
+.publication-index { margin-bottom: 1.5rem; }
+.software-grid, .guidance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.nesy-software > p { margin: -.4rem 0 1.5rem; color: var(--muted); }
+.software-feature {
+  background: #e6f1e9;
+  border-radius: .5rem;
+  padding: clamp(1.4rem, 3vw, 2.1rem);
+}
+.software-feature + .software-feature { background: #eeecf5; }
+.software-feature h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+.software-feature img { display: block; width: auto; height: 3.2rem; margin-bottom: 1.3rem; }
+.software-feature p { margin: .6rem 0 1.3rem; }
+.software-feature .entry-links { margin-top: auto; }
+.software-feature + .software-feature a { color: #5134a2; }
 .portfolio-timeline { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.1rem; margin-top: 2rem; }
-.portfolio-timeline > h2 { margin: .18rem 0 0; color: var(--accent); font: 550 2rem/1.05 var(--serif); }
+.portfolio-timeline > h2, .portfolio-timeline > h3 { margin: .18rem 0 0; color: var(--accent); font: 550 2rem/1.05 var(--serif); }
 .timeline-entries { border-inline-start: 1px solid var(--line); }
 .timeline-entry { position: relative; padding: .12rem 0 1.25rem 1.45rem; }
 .timeline-entry + .timeline-entry { padding-top: 1rem; border-top: 1px solid var(--line); }
@@ -247,10 +316,28 @@
 }
 .portfolio-detail { max-width: 49rem; padding-top: 1rem; }
 .detail-back { margin-top: 2.4rem; }
-.students-rules, .students-documents { margin-top: 2.8rem; }
-.students-rules li + li { margin-top: .6rem; }
-.students-rules ul { max-width: 48rem; padding-left: 1.25rem; }
-.students-rules p { max-width: 48rem; }
+.students-nav { display: flex; gap: .65rem 1.5rem; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.students-nav a {
+  color: var(--muted);
+  font-weight: 750;
+  text-decoration: none;
+  padding: 1rem 0 .85rem;
+  border-bottom: .2rem solid transparent;
+}
+.students-nav a:hover { text-decoration: underline; }
+.students-views:not(:target) .students-nav a[href="#guidelines"],
+.students-views:target .students-nav a[href="#supervision"] { color: var(--accent); border-color: currentColor; }
+.students-views:not(:target) .thesis-history, .students-views:target .students-guidance { display: none; }
+.students-views, .students-nav, .portfolio-section { scroll-margin-top: 1.25rem; }
+.students-views .portfolio-section:first-of-type { margin-top: clamp(2rem, 4vw, 3rem); }
+.guidance-grid { gap: 1.8rem 3rem; }
+.guidance-grid ul, .thesis-papers { padding-left: 1.15rem; }
+.guidance-grid li + li, .thesis-papers li + li { margin-top: .65rem; }
+.students-document-grid p { margin-bottom: 0; }
+.thesis-history .entry-muted { font-size: .91rem; }
+.thesis-history h5 { margin: 1rem 0 .45rem; font-size: .95rem; }
+.thesis-papers { margin: 0; font-size: .95rem; }
+.thesis-papers span { display: block; margin-top: .2rem; }
 
 .talk-controls {
   display: flex;
@@ -325,6 +412,11 @@
 }
 
 @media (max-width: 58rem) {
+  .paper-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .paper-feature h3 { margin-top: .5rem; }
+  .paper-summary { margin: .5rem 0 1rem; }
+  .paper-feature .entry-links { padding-top: 0; border-top: 0; }
+  .paper-feature + .paper-feature { border-top: 1px solid #45665d; padding-top: 1.6rem; }
   .portfolio-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .portfolio-stats a:nth-child(3n) { border-inline-end: 0; }
   .portfolio-stats a:nth-child(3n + 1) { padding-inline-start: 0; }
@@ -343,7 +435,8 @@
   .portfolio-stats a:nth-child(2n) { border-inline-end: 0; }
   .portfolio-stats a:nth-child(2n + 1) { padding-inline-start: 0; }
   .portfolio-stats a:nth-child(4) { border-bottom: 1px solid var(--line); }
-  .research-grid, .students-document-grid, .academic-record { grid-template-columns: 1fr; }
+  .research-grid, .students-document-grid, .academic-record, .software-grid, .guidance-grid { grid-template-columns: 1fr; }
+  .students-nav { font-size: .9rem; column-gap: 1rem; }
   .portfolio-timeline { grid-template-columns: 1fr; gap: .75rem; }
   .timeline-entries { margin-left: .3rem; }
   .talk-controls > div { flex: 1 1 8rem; }

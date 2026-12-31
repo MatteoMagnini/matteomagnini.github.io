@@ -1,0 +1,21 @@
+<section class="portfolio-section nesy-software" id="software" aria-labelledby="software-title">
+  <h2 id="software-title">Neuro-symbolic software</h2>
+  <p>I helped develop these two Python libraries during my PhD at the University of Bologna.</p>
+  <div class="software-grid">
+    {% for tool in site.data.showcase.software %}
+      {% assign package = tool.name | downcase %}
+      <article class="software-feature">
+        <h3>
+          <img src="{{ '/images/' | append: package | append: '.svg' | relative_url }}" alt="{{ tool.name }}" loading="lazy">
+          {{ tool.title | escape }}
+        </h3>
+        <p>{{ tool.summary | escape }}</p>
+        <ul class="portfolio-links entry-links">
+          <li><a href="https://psykei.github.io/{{ package }}-python/">{{ tool.guide }}</a></li>
+          <li><a href="https://github.com/psykei/{{ package }}-python">GitHub</a></li>
+          <li><a href="https://pypi.org/project/{{ package }}/">PyPI</a></li>
+        </ul>
+      </article>
+    {% endfor %}
+  </div>
+</section>

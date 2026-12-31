@@ -13,7 +13,7 @@
   "cv_url": "https://github.com/MatteoMagnini/cv/releases/latest/download/cv.pdf",
   "publications_pdf": "https://github.com/MatteoMagnini/cv/releases/latest/download/publications_list.pdf",
   "counts": {
-    "publications": 28,
+    "publications": 29,
     "talks": 21,
     "teaching": 11,
     "projects": 3,
@@ -87,21 +87,24 @@
     {
       "title": "Leveraging LLMs for Agent-Based Normative Recommender Systems",
       "period": "2026",
-      "subtitle": "Nabila Waheed · Master's Degree",
+      "student": "Nabila Waheed",
+      "degree": "Master's Degree",
       "description": "Department of Computer Science, Faculty of Science, Technology and Medicine, University of Luxembourg, Luxembourg",
       "links": []
     },
     {
       "title": "ExactLearner+LLM: a Tool for learning EL Ontologies Using Large Language Models",
       "period": "2025",
-      "subtitle": "Martin Tunge Sterri · Master's Degree",
+      "student": "Martin Tunge Sterri",
+      "degree": "Master's Degree",
       "description": "Department of Computer Science, Electrical Engineering and Mathematical Sciences, Western Norway University of Applied Sciences, Norway / Department of Informatics, University of Bergen, Norway",
       "links": []
     },
     {
       "title": "Actively Ontology Learning from Large Language Models",
       "period": "2024",
-      "subtitle": "Riccardo Squarcialupi · Master's Degree",
+      "student": "Riccardo Squarcialupi",
+      "degree": "Master's Degree",
       "description": "Department of Computer Science and Engineering, University of Bologna, Italy",
       "links": [
         {
@@ -113,7 +116,8 @@
     {
       "title": "Progettazione e sviluppo di un chatbot basato su LLM a supporto del paziente iperteso",
       "period": "2024",
-      "subtitle": "Michelangelo Ungolo · Bachelor's Degree",
+      "student": "Michelangelo Ungolo",
+      "degree": "Bachelor's Degree",
       "description": "School of Pure and Applied Sciences, University of Urbino, Italy",
       "links": [
         {
@@ -125,7 +129,8 @@
     {
       "title": "Intelligenza artificiale e salute: addestramento di un LLM per il supporto del paziente iperteso",
       "period": "2024",
-      "subtitle": "Giulia Costa · Bachelor's Degree",
+      "student": "Giulia Costa",
+      "degree": "Bachelor's Degree",
       "description": "School of Pure and Applied Sciences, University of Urbino, Italy",
       "links": [
         {

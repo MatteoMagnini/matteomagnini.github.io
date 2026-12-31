@@ -227,7 +227,7 @@ def thesis_entries(source):
         title_row = rows[-1]
         title, year = re.fullmatch(r"(.*), (\d{4})(?: \(.+\))?\.", plain(title_row)).groups()
         result.append({
-            "title": title, "period": year, "subtitle": f"{student} · {degree}",
+            "title": title, "period": year, "student": student, "degree": degree,
             "description": " / ".join(plain(row) for row in rows[1:-1] if row.strip()),
             "links": links(title_row),
         })
@@ -260,14 +260,30 @@ def publication_entries(cv):
             references.append({"label": "BibTeX", "url": f"{CV_URL}/blob/master/{local_file}"})
         elif entry["id"].startswith("DBLP:"):
             references.append({"label": "DBLP", "url": f"https://dblp.org/rec/{entry['id'][5:]}.html"})
-        entries.append((identifier, {
+        record = {
             "title": title, "date": published.isoformat(),
             "kind": kinds.get(entry["type"], "Other publication"),
             "venue": plain(entry.get("journal") or entry.get("booktitle") or entry.get("note", "")),
             "authors": ", ".join(plain(author) for author in entry.get("authors", [])),
             "links": references,
-        }, ""))
+        }
+        if local_file:
+            record["bibtex_id"] = Path(local_file).stem
+        entries.append((identifier, record, ""))
     return entries
+
+
+def validate_showcase(publications, theses):
+    showcase = yaml.safe_load((SITE / "_data/showcase.yml").read_text(encoding="utf-8"))
+    missing_students = set(showcase["theses"]) - {thesis["student"] for thesis in theses}
+    if missing_students:
+        raise ValueError(f"Unknown students in showcase.yml: {sorted(missing_students)}")
+    selected = {paper["id"] for paper in showcase["papers"]}
+    for thesis in showcase["theses"].values():
+        selected.update(thesis.get("papers", []))
+    available = {record.get("bibtex_id") for _, record, _ in publications}
+    if missing := selected - available:
+        raise ValueError(f"Missing CV bibliography entries for showcase.yml: {sorted(missing)}")
 
 
 def collection_files(collection, entries, legacy):
@@ -306,6 +322,7 @@ def sync(cv):
     projects = project_entries(source)
     visits = visit_entries(source)
     theses = thesis_entries(source)
+    validate_showcase(publications, theses)
     academic = {
         "profile": profile(source),
         "cv_url": f"{CV_URL}/releases/latest/download/cv.pdf",

@@ -1,0 +1,52 @@
+# Keys refer to filenames in the CV's bibtex directory, without .bib.
+papers:
+  - id: 2025_ecai_active_learning
+    name: ExactLearner+LLM
+    summary: >-
+      ExactLearner builds an EL ontology by asking a language model how
+      concepts relate. Across almost all the ontologies we tested, the
+      learner recovered more of the original structure when it asked
+      questions in natural language.
+    code: https://github.com/MatteoMagnini/ExactLearner-LLM
+  - id: 2027_fgcs_age_ml
+    name: AGE-ML
+    summary: >-
+      AGE-ML uses symbolic planning to choose machine learning pipelines
+      that satisfy a written specification. Language models then generate
+      the code. Our experiments show how planning and repairing errors
+      during execution improve reliability.
+    code: https://github.com/Mala1180/age-ml
+  - id: 2025_kbs_llm_ontology
+    name: KGFiller
+    summary: >-
+      KGFiller asks language models to populate an ontology with examples
+      and relationships. In our study of dishes and ingredients, most models
+      produced valid entries for at least 75% of the instances and relations
+      they added.
+    code: https://github.com/Chistera4-Expectation/kg-filler
+    data: https://github.com/Chistera4-Expectation/knowledge-graphs
+
+software:
+  - name: PSyKI
+    title: Platform for Symbolic Knowledge Injection
+    summary: >-
+      Turn domain rules into components of a neural network or penalties
+      that guide training. Try it with a Keras model to see how a fairness
+      constraint changes its predictions.
+    guide: Interactive demo
+  - name: PSyKE
+    title: Platform for Symbolic Knowledge Extraction
+    summary: >-
+      Extract readable rules from a trained classifier or regressor. Run the
+      rules as Prolog clauses and measure how closely they reproduce the
+      original model’s predictions.
+    guide: Documentation
+
+theses:
+  Martin Tunge Sterri:
+    papers: [2025_ecai_active_learning]
+  Riccardo Squarcialupi:
+    pdf: https://amslaurea.unibo.it/id/eprint/32247/1/Final%20thesis.pdf
+    papers: [2025_ecai_active_learning, 2024_dl_active_learning]
+  Michelangelo Ungolo:
+    papers: [2025_sh_privacy_preserving_llm_chatbots, 2024_percom_llm]

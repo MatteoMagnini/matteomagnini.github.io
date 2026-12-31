@@ -13,6 +13,8 @@ layout: portfolio-page
       <p class="entry-meta">{{ page.date | date: '%Y' }} · {{ page.kind | escape }}</p>
       <p>{{ page.authors | escape }}</p>
       {% if page.venue %}<p><em>{{ page.venue | escape }}</em></p>{% endif %}
+      {% assign feature = site.data.showcase.papers | where: 'id', page.bibtex_id | first %}
+      {% if feature %}<p>{{ feature.summary | escape }}</p>{% endif %}
   {% endcase %}
   {{ content }}
   {% include portfolio-entry-links.html entry=page %}

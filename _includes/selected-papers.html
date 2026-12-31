@@ -1,0 +1,18 @@
+<section class="portfolio-section selected-papers" id="selected-papers" aria-labelledby="selected-title">
+  <div class="section-heading">
+    <h2 id="selected-title">Selected papers</h2>
+    <a href="{{ '/publications/#all-publications' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="paper-grid">
+    {% for feature in site.data.showcase.papers %}
+      {% assign paper = site.publications | where: 'bibtex_id', feature.id | first %}
+      <article class="paper-feature">
+        <p class="paper-venue">{{ paper.venue | replace: 'Knowl. Based Syst.', 'Knowledge-Based Systems' | escape }} · {{ paper.date | date: '%Y' }}</p>
+        <h3>{{ feature.name | escape }}</h3>
+        <a class="paper-title" href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a>
+        <p class="paper-summary">{{ feature.summary | escape }}</p>
+        {% include portfolio-entry-links.html entry=paper %}
+      </article>
+    {% endfor %}
+  </div>
+</section>

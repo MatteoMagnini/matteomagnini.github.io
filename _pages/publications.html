@@ -4,11 +4,13 @@ title: Publications
 description: Journal articles, conference papers and other research outputs.
 permalink: /publications/
 ---
-<p class="archive-intro">
+{% include selected-papers.html %}
+<header class="portfolio-section publication-index" id="all-publications">
+  <h2>All publications</h2>
   <a href="{{ site.data.academic.profile.googlescholar | escape }}">Google Scholar</a>
   <span aria-hidden="true"> · </span>
   <a href="{{ site.data.academic.publications_pdf | escape }}">Full list (PDF)</a>
-</p>
+</header>
 {% assign publications = site.publications | sort: 'date' | reverse %}
 {% assign years = publications | group_by_exp: 'item', "item.date | date: '%Y'" %}
 {% for year in years %}

@@ -12,6 +12,7 @@ links:
   url: https://doi.org/10.1007/978-3-032-16708-8_34
 - label: BibTeX
   url: https://github.com/MatteoMagnini/cv/blob/master/bibtex/2025_hcaixia_automl_rag.bib
+bibtex_id: 2025_hcaixia_automl_rag
 redirect_from:
 - /publication/2025-01-01-automated-machine-learning-to-enhance-knowledge-retrieval-in-retrieval-augmented-generation-pipelines
 ---

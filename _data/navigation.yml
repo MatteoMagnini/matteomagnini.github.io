@@ -2,12 +2,19 @@ main:
   - title: Research
     url: /research/
     sections:
+      - id: software
+        title: Neuro-symbolic software
       - id: projects
         title: Research projects
       - id: visits
         title: Research visits
   - title: Publications
     url: /publications/
+    sections:
+      - id: selected-papers
+        title: Selected papers
+      - id: all-publications
+        title: All publications
   - title: Talks
     url: /talks/
     sections:
@@ -20,7 +27,9 @@ main:
   - title: Students
     url: /students/
     sections:
-      - id: supervision
-        title: Thesis supervision
+      - id: guidelines
+        title: Supervision guidelines
       - id: resources
         title: Student resources
+      - id: supervision
+        title: Past theses

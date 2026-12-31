@@ -1,7 +1,14 @@
 {% if include.entry.links.size > 0 %}
   <ul class="portfolio-links entry-links">
     {% for resource in include.entry.links %}
-      <li><a href="{{ resource.url | escape }}">{{ resource.label | escape }}</a></li>
+      <li><a href="{{ resource.url | escape }}">{% if resource.label == 'Publication' %}Paper{% else %}{{ resource.label | escape }}{% endif %}</a></li>
     {% endfor %}
+    {% if include.entry.bibtex_id %}
+      {% assign spotlight = site.data.showcase.papers | where: 'id', include.entry.bibtex_id | first %}
+      {% if spotlight %}
+        <li><a href="{{ spotlight.code | escape }}">{% if spotlight.data %}Code{% else %}Code &amp; experiments{% endif %}</a></li>
+        {% if spotlight.data %}<li><a href="{{ spotlight.data | escape }}">Data</a></li>{% endif %}
+      {% endif %}
+    {% endif %}
   </ul>
 {% endif %}
