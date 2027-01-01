@@ -10,11 +10,6 @@ main:
         title: Research visits
   - title: Publications
     url: /publications/
-    sections:
-      - id: selected-papers
-        title: Selected papers
-      - id: all-publications
-        title: All publications
   - title: Talks
     url: /talks/
     sections:

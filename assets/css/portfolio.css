@@ -262,7 +262,6 @@
 }
 .paper-feature .entry-links a { color: var(--mint); }
 .paper-feature a:focus-visible { outline-color: var(--mint); }
-.publication-index { margin-bottom: 1.5rem; }
 .software-grid, .guidance-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
